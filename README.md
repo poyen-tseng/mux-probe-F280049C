@@ -31,10 +31,10 @@
 ```mermaid
 flowchart LR
     MCU["F280049C LaunchPad<br/>GPIO30 / 39 / 23 / 34"] -->|DATA CLK LATCH OE| SR["3 × 74HC595<br/>24-bit 串接"]
-    SR -->|每組 A0-A2 + EN-L/EN-H| G1["Probe 1<br/>2 × TMUX1308"]
-    SR --> G2["Probe 2<br/>2 × TMUX1308"]
-    SR --> G3["Probe 3<br/>2 × TMUX1308"]
-    SR --> G4["Probe 4<br/>2 × TMUX1308"]
+    SR -->|A0-A2, EN-L, EN-H| G1["Probe 1<br/>2 × TMUX1308"]
+    SR -->|A0-A2, EN-L, EN-H| G2["Probe 2<br/>2 × TMUX1308"]
+    SR -->|A0-A2, EN-L, EN-H| G3["Probe 3<br/>2 × TMUX1308"]
+    SR -->|A0-A2, EN-L, EN-H| G4["Probe 4<br/>2 × TMUX1308"]
     PINS["LaunchPad 61 支訊號腳"] --> G1 & G2 & G3 & G4
     G1 --> P1((探棒 1))
     G2 --> P2((探棒 2))
@@ -42,8 +42,7 @@ flowchart LR
     G4 --> P4((探棒 4))
 ```
 
-- 每組：CH0～7 接 MUX-L、CH8～15 接 MUX-H，兩顆的輸出接在一起連到探棒；控制程序保證兩顆不會同時導通。
-- 切換流程：先關閉兩個 EN → 改地址 → 只打開目標那顆（先斷後接）。
+- 每組：CH0～7 接 MUX-L、CH8～15 接 MUX-H，兩顆的輸出接在一起連到探棒；控制程序保證兩顆不會同時導通。- 切換流程：先關閉兩個 EN → 改地址 → 只打開目標那顆（先斷後接）。
 - 上電時 OE 由 10k 上拉，保持全部關閉，直到程式鎖存完整的「全關」圖樣（`0x0C6318`）。
 
 完整原理圖（6 頁，不用裝 Altium 也能看）：[docs/schematic.pdf](docs/schematic.pdf)。詳細計算見 [docs/design_notes.md](docs/design_notes.md)，腳位對照見 [docs/data/](docs/data/)。
